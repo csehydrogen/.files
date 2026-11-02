@@ -26,6 +26,7 @@ These are personal defaults shared by Codex and Claude, not assumptions about ev
 - Use the primary checkout. Never create or use a linked Git worktree unless explicitly requested.
 - Preserve existing work. Handle changes that are the task's intended input in place. Before a checkout-changing operation, stash unrelated changes (including relevant untracked files) or commit/push them to an appropriate branch only when authorized. Restore any stash when safe and report conflicts. Read-only inspection does not require a clean checkout or publishing unrelated work.
 - Use `heehoon/` for new feature branches unless the user specifies otherwise.
+- After completing modifications in a Git repository, commit and push the task's changes unless the user explicitly requests local-only work or no commit/push. Include only intended task files; do not publish unrelated changes.
 - Never add co-author trailers to commits.
 - For requested `~/.files` instruction updates, commit/push directly to `master`, not a branch or PR, unless the user requests local-only changes. Audits and rereads do not authorize edits or publication.
 
