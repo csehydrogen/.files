@@ -23,21 +23,14 @@ gh pr diff "$PR_URL" --patch
 ```
 
 Pin all source inspection to that SHA. Prefer `git show "$HEAD_SHA:path"` or API
-reads at the SHA, fetching missing objects if needed, without switching the
-primary checkout. Keep existing staged, unstaged, and untracked work untouched;
-do not stash, commit, or publish unrelated work just to read source. If a checkout
-change is genuinely necessary, pause and agree on preservation/restoration first.
-Never use a linked worktree unless explicitly requested. If no checkout exists,
-a normal clone may serve as the primary checkout. Verify the fetched patch/head
-are consistent; do not combine snapshots from different PR revisions.
+reads at the SHA, fetching missing objects if needed. Verify the patch matches
+the PR head; do not combine snapshots from different PR revisions.
 
 ## Leaf prompts and launch
 
-Require `git`, `gh`, `codex`, and `claude`. Before any Claude subprocess, verify
-the token file is readable and export it without printing it or shell tracing:
+Require `git`, `gh`, `codex`, and `claude`. Check authentication before launch:
 
 ```bash
-export CLAUDE_CODE_OAUTH_TOKEN="$(<"$HOME/.claude/oauth-token")"
 gh auth status
 codex login status
 claude auth status
@@ -67,8 +60,7 @@ reviewer blocked rather than weakening permissions.
 
 Create a unique `mktemp -d` directory outside the repository. Keep its path in
 orchestrator state—not a fixed shared pointer file—and capture separate outputs,
-exit statuses, and final summaries. Launch these commands **concurrently**, not
-as a sequential script, with the Claude token exported in its launch environment:
+exit statuses, and final summaries. Launch these commands **concurrently**:
 
 ```bash
 printf '%s\n' "$CODEX_REVIEW_PROMPT" | codex exec --ephemeral --json -C "$REPO_ROOT" -
