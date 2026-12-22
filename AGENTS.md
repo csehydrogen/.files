@@ -12,6 +12,11 @@
 - COM-02: Report unexpected errors and recommend a solution.
 - COM-03: For long jobs, surface progress and monitor actual process completion. Do not wait by sleeping for a guessed duration or by using `tail` as a completion detector.
 
+## Writing
+
+- WRITE-01: In user-facing prose, limit each sentence to 25 words.
+- WRITE-02: In user-facing prose, limit each paragraph to six sentences.
+
 ## Tools
 
 - TOOL-01: Prefer CLIs/direct APIs for external services. Use a plugin only when those approaches are unavailable or inadequate.
