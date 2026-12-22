@@ -1,15 +1,22 @@
-# Shared agent instructions
+# AGENTS.md
 
-These are personal defaults shared by agents, not assumptions about every repository or host. Explicit user instructions for the current task take precedence over these defaults; follow applicable higher-priority instructions.
+## General
 
-## Working agreements
+- GEN-01: Treat these rules as personal defaults shared by agents, not as assumptions about every repository or host.
+- GEN-02: Give explicit user instructions for the current task precedence over these defaults.
+- GEN-03: Follow applicable higher-priority instructions.
+
+## Communication
 
 - COM-01: Use only English unless the user requests another language.
-- TOOL-01: Prefer CLIs/direct APIs for external services. Use a plugin only when those approaches are unavailable or inadequate.
 - COM-02: Report unexpected errors and recommend a solution.
 - COM-03: For long jobs, surface progress and monitor actual process completion. Do not wait by sleeping for a guessed duration or by using `tail` as a completion detector.
 
-## Instruction maintenance
+## Tools
+
+- TOOL-01: Prefer CLIs/direct APIs for external services. Use a plugin only when those approaches are unavailable or inadequate.
+
+## Synchronization
 
 - SYNC-01: At the start of each session, inspect `~/.files` and sync it with its upstream when safe. Skip syncing for audits, re-reads, or requests that prohibit changes or syncing. Re-read any updated `AGENTS.md` and skill instructions before continuing.
 - SYNC-02: Use `agent-update` for shared instruction edits, audits, refreshes, and `/agent-update` requests. Keep canonical shared skills in `~/.files/skills`.
