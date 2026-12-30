@@ -76,10 +76,12 @@ Every Codex/Claude prompt must include the exact PR URL and `HEAD_SHA`, plus:
   every review/comment/summary with `[Codex review]` or `[Claude review]`.
   A successful review may have no findings; do not manufacture an empty comment.
 
-Use a trusted execution directory/configuration: Claude `--print` skips the
-workspace trust dialog. Do not execute untrusted repository hooks/configuration
-merely to review source. Do not add permission/sandbox bypass flags. If needed
-operations are denied or cannot obtain approval, report that reviewer blocked.
+Use a trusted working directory and configuration. The Codex reviewer runs
+without its local sandbox. Claude `--print` skips the workspace trust dialog.
+Do not run untrusted hooks or load untrusted repository configuration.
+The review limits above still apply. Do not add other permission bypass flags.
+If a required operation is denied or cannot obtain approval, report that
+reviewer as blocked.
 
 Create one unique `mktemp -d` directory outside the repository for separate
 outputs and exit statuses; retain its path directly, never via a shared pointer
@@ -88,7 +90,7 @@ file. Start all non-skipped reviewer paths before waiting for any one of them:
 ```bash
 # Skip this request when Copilot quota is known to be exhausted.
 gh pr edit "$PR_URL" --add-reviewer "@copilot"
-printf '%s\n' "$CODEX_REVIEW_PROMPT" | codex exec --ephemeral --json -C "$REPO_ROOT" -
+printf '%s\n' "$CODEX_REVIEW_PROMPT" | codex exec --ephemeral --json -s danger-full-access -C "$REPO_ROOT" -
 printf '%s\n' "$CLAUDE_REVIEW_PROMPT" | claude --print --no-session-persistence
 ```
 
