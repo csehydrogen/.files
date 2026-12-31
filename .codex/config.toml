@@ -2,11 +2,5 @@ approval_policy = "never"
 sandbox_mode = "danger-full-access"
 model_instructions_file = "~/.codex/AGENTS.md"
 
-[model_providers.dotori]
-name = "Dotori"
-base_url = "http://127.0.0.1:19843/v1"
-model_catalog_url = "http://127.0.0.1:19843/v1/codex/models"
-wire_api = "responses"
-
 [projects."/remote/vast0/heehoon/tt-latem"]
 trust_level = "trusted"
